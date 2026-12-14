@@ -7654,6 +7654,11 @@ class MainWindow(QMainWindow):
             self._remote_overlay.mark_connected()
         self._log_sig.emit("SYS: Phone connected to Ruvi AI remote.")
 
+    def closeEvent(self, event):
+        super().closeEvent(event)
+        if event.isAccepted():
+            QTimer.singleShot(0, QApplication.instance().quit)
+
     def changeEvent(self, event):
         super().changeEvent(event)
         if event.type() == QEvent.Type.WindowStateChange and self.isMinimized():
